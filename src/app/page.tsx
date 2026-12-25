@@ -56,15 +56,30 @@ export default function HomePage() {
             <AskButton variant="ghost" className="self-start">
               Ask the assistant
             </AskButton>
-            <p className="text-sm text-muted">
-              Or email{" "}
+            <div className="flex flex-col gap-1.5 text-sm text-muted">
+              <p>
+                Email{" "}
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="text-accent hover:underline"
+                >
+                  {profile.email}
+                </a>
+              </p>
+              <p>
+                Phone{" "}
+                <a href="tel:+916303378766" className="text-accent hover:underline">
+                  +91 6303378766
+                </a>
+              </p>
               <a
-                href={`mailto:${profile.email}`}
-                className="text-accent hover:underline"
+                href="/resume.pdf"
+                download
+                className="mt-1 inline-flex w-fit items-center rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
               >
-                {profile.email}
+                Download resume (PDF)
               </a>
-            </p>
+            </div>
           </div>
           <div className="lg:col-span-7">
             <ContactForm />
